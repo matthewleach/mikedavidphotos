@@ -36,8 +36,10 @@ hr{border:0;border-top:1px solid #8a8a8a;margin:30px 0}
 <style>
 #header{position:sticky;top:0;z-index:30;background:radial-gradient(ellipse 70% 140% at 50% 0,#4c4239,#28211b 70%);border-top:1px solid #1d1814;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 #header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-#site_name a{font:22px var(--sans);color:#eee;text-decoration:none;white-space:nowrap}
-#menuBtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 10px;background:none;border:0;color:#ddd;font:11px var(--sans);text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+#site_name a{font:clamp(16px,5.4vw,22px) var(--sans);color:#eee;text-decoration:none;white-space:nowrap}
+#header .wrap{gap:10px}#site_name{min-width:0;overflow:hidden}
+#menuBtn{display:flex;flex:none;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 4px 0 10px;background:none;border:0;color:#ddd;font:11px var(--sans);text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+@media(max-width:379px){.mlabel{display:none}#menuBtn{padding:0}}
 #nav{display:none;position:absolute;top:60px;left:0;right:0;background:#28211b;border-top:1px solid #3a312a;box-shadow:0 8px 16px rgba(0,0,0,.35);max-height:calc(100dvh - 60px);overflow:auto}
 #nav.open{display:block}
 #nav ul{list-style:none;margin:0;padding:0}
@@ -61,7 +63,7 @@ hr{border:0;border-top:1px solid #8a8a8a;margin:30px 0}
 </style>
 <div id="header"><div class="wrap">
  <div id="site_name"><a href="#home">Mike David Photography</a></div>
- <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <button id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mlabel">Menu</span> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  <nav id="nav" aria-label="Main"><ul>
   <li><a href="#home">Home</a></li>
   <li><a href="#about">About</a></li>
