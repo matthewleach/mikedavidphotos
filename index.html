@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike David Photography</title>
+<meta name="claude:search" content="A mobile-first rebuild of a travel and landscape photographer's website that keeps its original dark coffee-brown header, text logo, fonts and layout. Visitors swipe through featured photographs, browse regional galleries of framed thumbnails with print numbers and sizes, read about the show and book, and send an order request. It looks like a classic photography portfolio site.">
+<meta name="description" content="Mike David Photography — The Spirit of Adventure. Fine art travel and landscape photography, prints, gallery mounts and canvas wraps.">
+<style>
+/* Original "coffee" theme, rebuilt mobile-first */
+:root{--coffee:#28211b;--glow:#4c4239;--deep:#100b07;--btn:#39312a;--head:#564a41;--text:#666;--bg:#f9f9f9;--line:#ddd;
+--sans:"Lucida Sans Unicode","Lucida Grande","Trebuchet MS",Helvetica,Arial,sans-serif;--tah:Tahoma,Geneva,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 var(--sans);letter-spacing:.1px;overflow-x:clip}
+@media(min-width:760px){body{font-size:12px}}
+a{color:#7a6a5c}img{display:block;max-width:100%;height:auto}
+p{margin:0 0 1.2em}
+h1,h2,h3,h4,h5,h6{font-family:var(--tah);font-weight:400;margin:0 0 .6em}
+h1{font-size:26px;color:var(--text);letter-spacing:1px}
+h2.cty{font-size:19px;color:var(--text);letter-spacing:.5px}
+h3{font-size:20px;color:var(--text);letter-spacing:1px}
+h5{font-size:15px;color:var(--head);letter-spacing:1.6px;text-transform:uppercase}
+h6{font-size:12px;color:#888;letter-spacing:1.6px;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid #e4e4e4;min-height:40px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 30px}h1{font-size:30px}}
+hr{border:0;border-top:1px solid #8a8a8a;margin:30px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:linear-gradient(#433a32,#2a231c);color:#eee;font:11px var(--sans);text-transform:uppercase;letter-spacing:.5px;text-decoration:none;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.35);border:0;cursor:pointer}
+@media(min-width:760px){.btn{min-height:30px;padding:0 14px}}
+:focus-visible{outline:2px solid #b49a7f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#header{position:sticky;top:0;z-index:30;background:radial-gradient(ellipse 70% 140% at 50% 0,#4c4239,#28211b 70%);border-top:1px solid #1d1814;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+#site_name a{font:22px var(--sans);color:#eee;text-decoration:none;white-space:nowrap}
+#menuBtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 10px;background:none;border:0;color:#ddd;font:11px var(--sans);text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+#nav{display:none;position:absolute;top:60px;left:0;right:0;background:#28211b;border-top:1px solid #3a312a;box-shadow:0 8px 16px rgba(0,0,0,.35);max-height:calc(100dvh - 60px);overflow:auto}
+#nav.open{display:block}
+#nav ul{list-style:none;margin:0;padding:0}
+#nav a{display:flex;align-items:center;min-height:50px;padding:0 20px;color:#ddd;text-decoration:none;font:12px var(--sans);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #352d26}
+#nav ul ul a{padding-left:40px;text-transform:none;font-size:13px;color:#bbb;min-height:44px}
+#nav a[aria-current]{color:#fff;background:#332a23}
+@media(min-width:860px){
+ #header{position:relative}
+ #header .wrap{height:92px;align-items:flex-start}
+ #site_name{padding-top:26px}#site_name a{font-size:32px}
+ #menuBtn{display:none}
+ #nav{display:block;position:static;background:none;border:0;box-shadow:none;overflow:visible;max-height:none}
+ #nav>ul{display:flex;padding-top:4px}
+ #nav>ul>li{position:relative}
+ #nav a{min-height:40px;padding:0 13px;border:0;font-size:11px}
+ #nav a[aria-current]{background:none}
+ #nav ul ul{display:none;position:absolute;top:40px;left:0;min-width:170px;background:#28211b;box-shadow:0 4px 10px rgba(0,0,0,.4);z-index:5}
+ #nav li:hover>ul,#nav li:focus-within>ul{display:block}
+ #nav ul ul a{padding-left:14px;font-size:11px;border-top:1px solid #352d26;min-height:34px}
+}
+</style>
+<div id="header"><div class="wrap">
+ <div id="site_name"><a href="#home">Mike David Photography</a></div>
+ <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <nav id="nav" aria-label="Main"><ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#gallery">Gallery</a><ul>
+   <li><a href="#asia">Asia</a></li><li><a href="#europe">Europe</a></li><li><a href="#north-america">North America</a></li><li><a href="#south-america">South America</a></li><li><a href="#tropics">Tropics</a></li><li><a href="#africa">Africa</a></li></ul></li>
+  <li><a href="#classes">Classes</a></li>
+  <li><a href="#media-room">Media Room</a></li>
+  <li><a href="#purchase">Purchase</a></li>
+ </ul></nav>
+</div></div>
+
+<main id="app"></main>
+
+<style>
+#footer{height:90px;background:radial-gradient(ellipse 70% 160% at 50% 0,#4b4138,#28211b 70%);margin-top:50px}
+#sub_footer{background:#000;color:#666;font-size:11px;padding:10px 0}
+@media(min-width:760px){#footer{height:120px}#sub_footer{font-size:9px}}
+</style>
+<div id="footer"></div>
+<div id="sub_footer"><div class="wrap">© Mike David Photography</div></div>
+
+<style>
+/* home feature slider */
+#home_feature{background:linear-gradient(#100b07,#211c18 50%,#2e2925 75%,#26211d);color:#ddd;padding:0 0 16px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column}
+.slide .pic{order:-1;background:#000}
+.slide .pic img{width:100%;aspect-ratio:600/355;object-fit:cover}
+.slide .txt{padding:18px 16px 4px}
+.slide h2{font:24px var(--tah);color:#ddd;letter-spacing:1px;margin-bottom:.5em}
+.slide p{color:#ddd;font-size:14px}
+.sl-ctl{display:flex;justify-content:center;align-items:center;gap:2px;padding-top:4px}
+.sl-ctl button{width:30px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.sl-ctl button i{width:10px;height:10px;border-radius:50%;background:#5a514a;box-shadow:inset 0 1px 2px #000}
+.sl-ctl button[aria-current] i{background:#ddd}
+@media(min-width:760px){
+ #home_feature{padding:12px 0 14px}
+ .slides{max-width:960px;margin:0 auto}
+ .slide{flex-direction:row;gap:26px;padding:0 30px;align-items:flex-start;height:376px}
+ .slide .txt{flex:0 0 300px;padding:44px 0 0}
+ .slide h2{font-size:26px}.slide p{font-size:12px}
+ .slide .pic{order:0;flex:1;padding:0;background:none}
+ .slide .pic img{border:1px solid #000;box-shadow:0 0 10px rgba(0,0,0,.6)}
+}
+#breadcrumbs{background:linear-gradient(#e9e9e9,#f9f9f9 14px);font-size:11px;color:#aaa;padding:18px 0 10px}
+#breadcrumbs a{color:#aaa;text-decoration:none}
+#breadcrumbs b{font-weight:400;color:#888}
+.home-cols{display:grid;gap:10px;padding-top:30px}
+@media(min-width:760px){.home-cols{grid-template-columns:1fr 1fr;gap:50px;padding-top:50px}}
+.num{display:flex;gap:14px;align-items:flex-start}
+.num span{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5e5249,#2f2721);color:#eee;font:24px/40px var(--sans);text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(min-width:760px){.gifts{grid-template-columns:repeat(4,1fr);gap:30px}}
+.gifts img{width:100%;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+</style>
+
+<style>
+/* inner pages */
+.page{padding-top:16px}
+@media(min-width:760px){.page{padding-top:24px}}
+.toggle{border:0;margin:0 0 8px}
+.toggle summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font:13px var(--tah);letter-spacing:.5px;color:var(--text)}
+.toggle summary::-webkit-details-marker{display:none}
+.toggle summary::before{content:"+";font:bold 16px var(--sans);width:12px;color:#444}
+.toggle[open] summary::before{content:"–"}
+@media(min-width:760px){.toggle summary{min-height:28px;font-size:12px}}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;margin:4px 0 14px}
+th,td{text-align:left;padding:7px 10px;border:1px solid #e3e3e3;vertical-align:top}
+th{font-weight:400;font-family:var(--tah);color:#444;background:#f1f1f1}
+tbody tr:nth-child(even){background:#fafafa}
+@media(max-width:600px){.stack thead{display:none}.stack,.stack tbody{display:block}.stack tr{display:grid;padding:8px 0;border:1px solid #e3e3e3;border-top:0}.stack tr:first-child{border-top:1px solid #e3e3e3}.stack td{display:flow-root;border:0;padding:2px 10px 2px 6.6em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6em;color:#999}.stack td:empty{display:none}}
+.country{padding:18px 0 22px;border-bottom:1px solid #e9e9e9}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+@media(min-width:760px){.thumbs{grid-template-columns:repeat(auto-fill,108px);gap:11px}}
+.th{all:unset;cursor:pointer;display:block;background:#fff;padding:3px;border:1px solid #ccc;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.th img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e7e7e7}
+.th:hover{border-color:#888}.th:focus-visible{outline:2px solid #b49a7f}
+.flash-note{color:#999;font-style:italic}
+.side{display:grid;gap:30px}
+@media(min-width:760px){.side{grid-template-columns:minmax(0,1fr) 260px;gap:40px}.side.wide{grid-template-columns:minmax(0,1fr) 300px}}
+.regions{list-style:none;padding:0;margin:0 0 24px;max-width:420px}
+.regions a{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #e4e4e4;text-decoration:none;color:#7a6a5c;font-size:15px}
+.regions a::after{content:"›";margin-left:auto;color:#aaa;font-size:20px}
+@media(min-width:760px){.regions a{min-height:32px;font-size:13px}}
+form p{margin:0 0 12px}
+input,textarea{font:16px var(--sans);padding:10px;border:1px solid #ccc;background:#fff;color:#444;width:100%;border-radius:0}
+@media(min-width:760px){input{width:260px;font-size:13px;padding:6px}textarea{font-size:13px}}
+label{display:block;color:#888;margin-bottom:4px}
+textarea{min-height:200px}
+.hp{position:absolute;left:-9999px}
+#formMsg{color:#564a41;font-weight:bold}
+.contact{background:#fff;border:1px solid #e4e4e4;padding:16px 18px}
+.pics{display:grid;gap:14px;margin-top:14px}
+@media(min-width:600px){.pics{grid-template-columns:1fr 1fr}}
+.fr img{background:#fff;padding:4px;border:1px solid #ccc}
+.right-img{margin:0 0 16px}
+@media(min-width:760px){.right-img{float:right;margin:0 0 16px 24px;max-width:280px}}
+</style>
+
+<style>
+/* lightbox (shutter style) */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);color:#ddd;display:none;flex-direction:column}
+#lb.open{display:flex}
+#lb .top{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 0 14px;font-size:12px;color:#999}
+#lb button{width:48px;height:48px;border:0;background:none;color:#eee;font-size:28px;cursor:pointer}
+#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:6px;touch-action:pan-y}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:4px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45)}
+#lb .prev{left:4px}#lb .next{right:4px}
+#lb .cap{padding:10px 16px calc(16px + env(safe-area-inset-bottom));text-align:center}
+#lbTitle{font:17px var(--tah);color:#eee;letter-spacing:.5px}
+#lbMeta{font-size:12px;color:#aaa;margin-top:2px}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <div class="top"><span id="lbCount"></span><button id="lbClose" aria-label="Close">✕</button></div>
+ <div class="stage" id="lbStage"><img id="lbImg" alt=""><button class="nav prev" id="lbPrev" aria-label="Previous photo">‹</button><button class="nav next" id="lbNext" aria-label="Next photo">›</button></div>
+ <div class="cap"><div id="lbTitle"></div><div id="lbMeta"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TH=p=>'img/t/'+slug(p)+'.jpg';
+const app=$('#app');
+const REG=[['asia','Asia'],['europe','Europe'],['north-america','North America'],['south-america','South America'],['tropics','Tropics'],['africa','Africa']];
+const im=(p,alt,lazy=true)=>`<img src="${IMG(p)}" alt="${esc(alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
+
+const FEAT=[
+ ['site/home/windsOfPatagonia.jpg','The Spirit of Adventure',['is captured within the photography of Mike David, one of the countries leading international photographers David\'s work spans the globe and captures its magnificence.','It\'s a celebration of nature\'s diverse beauty as David\'s photography takes you though the remote villages of the Himalayas, the crystal blue water of the Tropics, the splendor of Europe, the wilds of Africa, the color of South America and points in between, including magnificent Colorado. His eye for the dramatic and unusual brings the essence of the adventure home.']],
+ ['site/home/baths.jpg','The Baths of Virgin Gorda',['British Virgin Islands','The mystical mist in the enormous boulders is crashing storm waves created by a technique I use with a long shutter speed. From the glowing 20 ft boulder where I stood, the symmetrical path of 30-40 ft boulders takes you on a mystical journey through a seemingly otherworldly place.','This photo was displayed at the 2003 & 2006 International Photo Marketing Convention in Las Vegas Nevada is currently on display at PENTAX U.S. Headquarters.']],
+ ['site/uploads/coach2.jpg','Colorado Majesty',['Dallas Divide, Telluride Colorado','Tucked like a jewel in a tiny valley caught between sapphire skies and gunmetal mountains, Mount Sneffels rises up through the mist as the storm clears and the first rays of light illuminates fresh fallen snow on it\'s breathtaking sheer vertical peaks.']],
+ ['site/uploads/Display1.jpg','The Baths',['of Virgin Gorda represent the stellar natural attraction of the British Virgin Islands, with exotic pools and grottos formed by giant boulders strewn across sand beaches.','Mike captured an amazing sunset looking west from the top of a boulder.']],
+ ['site/uploads/Display2.jpg','Fitz Roy Range',['Patagonia Region of Argentina']],
+ ['site/uploads/Display3.jpg','Wilderness Wonderland',['Eagle\'s Nest Wilderness Area','It’s all about light. A week had passed wandering the stunning backwoods of Colorado. I was standing in a particularly stunning stand of aspen trees surrounded by a gorgeous collage of autumn color when I felt a tingle in my body. Swirling low clouds collected above me and absorbed the late afternoon sun rays. A delicate radiant glow descended into the grove. As if infused with a dose of fairy dust everything around me came alive.']],
+ ['site/uploads/Display4.jpg','Ancient Trees of China',['Huangshan Mountains, China','Rooted on a steep cliff I came upon this majestic ancient Huangshan Pine. The enormous sweeping crooked branches shot out over sheer canyon walls. I could have mistaken it for an ancient painting created by a master artist. Just as I settled on the perfect composition, fresh morning rays of light pierced through the brisk moving clouds. Like a stroke of a brush, the massive ornate pine canopy came alive in dazzling hues of green.']],
+ ['site/uploads/Display5.jpg','Grand Boulevard',['Venice Italy','The Grand Canal of Venice has been described as the finest street in the world. Standing under brilliant lit Venetian gas lamp at the base of the famous Rialto Bridge creates a unique perspective. Soft rays from the lamp, illuminates the old maritime wooden mooring poles which brings the photograph to life.']]
+];
+const GIFTS=[['site/uploads/Colorado-coasters-color-4-sm-cropped.jpg','Slate Coasters & Pictures'],['site/uploads/key-rack-colorado.jpg','Cabin Collection Key Racks & Plaques'],['site/uploads/Cutting-Board-Colo-Flag-.jpg','Cutting Boards & Keepsake Boxes'],['site/uploads/cross-gift.jpg','Crosses & Ornaments']];
+const PRICES=[['8×10','$65','$105',''],['11×14','$125','$195',''],['11×22','$195','$300',''],['16×22','$250','$385',''],['16×30','$280','$485','$435'],['20×24','$350','$535','$485'],['22×40','$400','$830','$750'],['24×30','$460','$770','$700'],['27×40','$525','$1085',''],['30×38','$695','$1210','$1120'],['32×60','$840','$1820','$1540'],['40×50','$1085','$1860','$1610'],['40×60','$1150','$2220',''],['40×72','$1585','$2730',''],['48×60','$1585','$2730',''],['48×72','$1750','$2950',''],['48×84','$1920','$3430',''],['48×96','$2190','$3960','']];
+const crumbs=(...c)=>`<div id="breadcrumbs"><div class="wrap"><a href="#home">Home</a> / ${c.map((x,i)=>i<c.length-1?`<a href="#${x[0]}">${x[1]}</a> / `:`<b>${x[1]}</b>`).join('')}</div></div>`;
+
+const V={};
+V.home=()=>`
+<div id="home_feature"><div class="slides" id="slides">${FEAT.map((f,i)=>`<div class="slide" aria-roledescription="slide" aria-label="${i+1} of ${FEAT.length}"><div class="txt"><h2>${esc(f[1])}</h2>${f[2].map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="pic">${im(f[0],f[1],i>0)}</div></div>`).join('')}</div>
+<div class="sl-ctl" id="dots">${FEAT.map((f,i)=>`<button aria-label="Show ${esc(f[1])}"${i?'':' aria-current="true"'}><i></i></button>`).join('')}</div></div>
+<div id="breadcrumbs" style="padding:6px 0"></div>
+<div class="wrap">
+<div class="home-cols">
+ <div><h5>Spirit of Adventure Show</h5><div class="num"><span>1</span><p>After 50 Sold-out Shows, Mike David’s multimedia show, “Spirit of Adventure”, is a foray into a place no artist has gone before. It is a beautiful experiment of combined mediums of photography, storytelling and live world music that take visitors on a spellbinding journey through 6 countries.</p></div><p><a class="btn" href="#spirit-of-adventure-show">Learn more</a></p></div>
+ <div><h5>Spirit of Adventure Book</h5><div class="num"><span>2</span><p>After much anticipation, Mike David’s book, Spirit Of Adventure, has arrived. (Co-authored by Kevin Williams)</p></div><p>Peer through the lens of one of the country’s foremost international photographers as he transports you to some of the most beautiful and intriguing regions in the world.</p><p><a class="btn" href="#book">Learn more</a></p></div>
+</div>
+<hr>
+<h5>Gifts</h5>
+<div class="gifts">${GIFTS.map(g=>`<div><h6>${esc(g[1])}</h6>${im(g[0],g[1])}</div>`).join('')}</div>
+</div>`;
+
+V.about=()=>crumbs(['about','About'])+`<div class="wrap page"><h1>About</h1>
+<div class="right-img fr">${im('site/about/mike.jpg','Mike David',false)}</div>
+<p>Mike’s life-long passion for adventure has taken him over 50 countries while his interest and experience in photography flourished, along with travel companion and wife Connie. On a typical day they are up to catch the exhilarating first breath of light and out till the day’s dramatic end.</p>
+<p>Mike David’s photography is shot with a Pentax 6x7II and medium format slide film. The images are prints on the highest quality photographic paper, displayed with acid-free mattes and custom framed using top-of-the-line materials.</p>
+<p>Mike David’s work was recently honored by Pentax USA at the International Photo Marketing Convention at the Las Vegas Convention Center. His work is now on display at galleries, museums, and national parks throughout 20 states in the US. Mike is also known for his epic Spirit of Adventure presentations featuring imagery from around the world. These events are held seasonally.</p>
+<div style="clear:both"></div></div>`;
+
+V.gallery=()=>crumbs(['gallery','Gallery'])+`<div class="wrap page"><h1>Gallery</h1>
+<p>Here you will find Mike David’s online gallery.<br>Feel free to visit any of the regions from around the world.</p>
+<ul class="regions">${REG.map(r=>`<li><a href="#${r[0]}">${r[1]}</a></li>`).join('')}</ul>
+<h3>Holiday Sale</h3><p>20% off all Gallery Mounts<br>The discount will be made at time of sale.</p></div>`;
+
+let LIST=[];
+const region=key=>{
+ const name=REG.find(r=>r[0]===key)[1];LIST=[];
+ const secs=GAL[key].map(([cty,photos,rows])=>{
+  const tiles=photos.map(p=>{const i=LIST.push({f:p[0],t:p[1],l:p[2]||'',n:p[3]||'',s:p[4]!=null?SZ[p[4]]:''})-1;
+   return `<button class="th" data-i="${i}" aria-label="${esc(p[1])}"><img src="${TH(p[0])}" alt="" loading="lazy" decoding="async"></button>`}).join('');
+  const tr=(rows||photos.map(p=>[p[1],p[2],p[3],p[4]])).map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(SZ[x[3]])}</td></tr>`).join('');
+  return `<section class="country"><h2 class="cty">${esc(cty)}</h2>
+  <details class="toggle"><summary>Photo Location &amp; Sizes</summary><table class="stack"><thead><tr><th>Photo</th><th>Location</th><th>Print #</th><th>Sizes</th></tr></thead><tbody>${tr}</tbody></table></details>
+  <div class="thumbs">${tiles}</div></section>`}).join('');
+ return crumbs(['gallery','Gallery'],[key,name])+`<div class="wrap page"><h1>${name}</h1>${secs}</div>`;
+};
+REG.forEach(r=>V[r[0]]=()=>region(r[0]));
+
+V.classes=()=>crumbs(['classes','Classes'])+`<div class="wrap page"><h1>Classes</h1><p>Next Show: Tuesday January 8th @ 6PM</p>${im('site/additional/PhotoSeminar.jpg','Photo Seminar',false)}</div>`;
+
+V['media-room']=()=>crumbs(['media-room','Media Room'])+`<div class="wrap page"><h1>Media Room</h1>
+<p>Below you will find my official biography, written in third-person for your use. Feel free to copy and paste any of the following information into your brochure, or website, or news article. If you are going to substantially edit anything, please send me a copy for quick approval before publishing. Any of the photos below may also be used.</p>
+<h3>Biography</h3>
+<p>Within the spirit of adventure belongs the photography of Mike David; recognized as one of the countries leading photographers. David’s award-winning work spans the globe and captures its magnificence.</p>
+<p>It’s a celebration of nature’s diverse beauty as David’s photography takes you though the remote villages of the Himalayas, the crystal blue water of the Tropics, the splendor of Europe, the wilds of Africa, the color of South America and points in between, including magnificent Colorado. His eye for the dramatic and unusual brings the essence of the adventure home.</p>
+<p>Mike’s life-long passion for adventure has taken him over 40 countries while his interest and experience in photography flourished. Mike, along with travel companion and wife Connie, takes 2 or 3 month-long, self-guided trips annually. On a typical day they are up to catch the exhilarating first breath of light and out till the day’s dramatic end.</p>
+<p>Mike David’s photography is shot in 35mm and 6x7cm format. The images are prints on the highest quality photographic paper, displayed with acid-free mattes and custom framed using top-of-the-line materials.</p>
+<p>Mike David’s work was recently honored by Pentax USA at the International Photo Marketing Convention at the Las Vegas Convention Center. His work is now on permanent exhibit exclusively at Cherry Creek and Park Meadows Shopping Malls. Mike is also known for his epic Spirit of Adventure presentations featuring imagery from around the world. These events are held seasonally.</p>
+<h3>Press Release</h3>
+<p>CONTACT: Mike David<br>Mike David’s Spirit of Adventure<br>303.618.0646<br><a href="mailto:mdavidone@comcast.net">mdavidone@comcast.net</a><br><a href="#home">MikeDavidPhotos.com</a></p>
+<p>FOR IMMEDIATE RELEASE</p>
+<p>Travel Advisory: Experiencing ‘Spirit of Adventure’ Can Trigger a Severe Desire to Book a Trip to a Faraway Land</p>
+<p>Mike David’s Multimedia Sensation Heads Into Uncharted Territory After 14 Sold-out Seasons</p>
+<p>Imagine a map, frayed around the edges, travel-stained and rain-soaked but with a conspicuous spot in the middle, devoid of any markings. Within that spot lies the unknown wilds where no foot has previously tread. It is in that space that Mike David finds meaning: in his travels, yes, but more so in his work.</p>
+<p>David’s multimedia show, “Spirit of Adventure,” is a foray into a place no artist has gone before. It is a beautiful experiment of combined mediums of photography, storytelling and live world music that take visitors on a spellbinding journey through 8 countries.</p>
+<p>High-definition images tower above you on a giant screen, the verdant greens of jungles and cerulean blues of oceans displayed in vivid detail with the latest Blu-ray technology. At the same time, melodies drift up from the stage, played expertly by world musicians who are masters of their craft. Guzheng and drums, ouds and guitars combine with ethereal vocals to bring the cultures of the lands you are stepping into to life. Throughout it all, the Mike David tells stories of his travels, offering personal insights into some of the Earth’s most distant lands and their inhabitants.</p>
+<p>As a child fascinated with maps and distant lands, David always had an underlying sense of adventure. As a successful business entrepreneur, his work life allowed him the opportunity to fulfill his dreams of world travel, now at 45 countries and counting. Along the way, he became fascinated with the cultures of the places he visited, collecting their stories and music and taking photographs of everything he saw.</p>
+<p>In December 2001 an idea hit: What if he could share the images, stories and music with others? “Spirit of Adventure” was an instant success. It has evolved continually over the years and has sold out 14 of its past 18 seasons. David continues to travel, bringing his passion for the world home to the United States.</p>
+<p>Mike David resides in Westminster, Colo., with his wife, Connie, when he is not out traveling the globe.</p>
+<p>Download a PDF of Mike’s Articles:<br><a href="images/mediaroom/MikeArticles.pdf">DOWNLOAD HERE</a></p>
+<p>Press Kit Photos:<br><a href="images/mediaroom/MikeDavid_photoPak.zip">DOWNLOAD PHOTO PAK</a></p></div>`;
+
+V.purchase=()=>crumbs(['purchase','Purchase'])+`<div class="wrap page"><h1>Purchase</h1><div class="side wide"><div>
+<form name="contact" id="orderForm">
+ <p><label for="contactName">Name *</label><input id="contactName" name="contactName" required autocomplete="name"></p>
+ <p><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></p>
+ <p><textarea id="commentsText" name="comments" aria-label="Comments"></textarea></p>
+ <p class="hp"><label for="checking">If you want to submit this form, do not enter anything in this field</label><input id="checking" name="checking" tabindex="-1" autocomplete="off"></p>
+ <p><button class="btn" type="submit">Submit</button></p>
+ <p id="formMsg" role="status"></p>
+</form>
+<details class="toggle"><summary>Prints – Gallery Mounts – Canvas Wraps</summary>
+<div style="overflow-x:auto"><table><thead><tr><th>Size</th><th>Print</th><th>Gallery Wood Mount</th><th>Museum Gallery Wrap</th></tr></thead><tbody>${PRICES.map(p=>`<tr>${p.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p>* Gallery Wood Mount and Museum Gallery Wrap prices include prints.<br>* The above prices represent a range of prices for different sizes. Height and width of individual pieces may vary. Prices are adjusted by square inches for any variance.<br>* Prints may processed on Fine art photography paper or Fine Art Canvas. Add 20% to the print price to determine the Canvas print price.</p></details>
+<details class="toggle"><summary>Gallery Mount</summary>
+<p>Custom Gallery Mounting is an inexpensive, highly durable alternative to framing. Gallery Mounting professionally adheres your photograph or artwork with heat pressure. A special UV protective vinyl is laminated over the print using 120 tons of pressure. The edges are then beveled and trimmed with a black edge.</p>
+${im('site/uploads/boxImage.jpg','Gallery Mount')}
+<p style="margin-top:1em"><strong>Use Gallery Mounting mounting for:</strong><br>• Great gifts for friends and family<br>• Posters and maps<br>• Children’s artwork<br>• Magazine or news clippings<br>• Special photographs<br>• Sales displays, exhibits, signs<br>• Diplomas and certificates<br>• much much more</p>
+<p><strong>Why Gallery Mounting?</strong><br>• It’s an economical alternative to framing<br>• No glass glare or breakage<br>• UV protective from sunlight fading<br>• The surface is completely washable<br>• It’s clean, professional style easily compliments most decors</p></details>
+<details class="toggle"><summary>Premium Canvas Wrap</summary>
+<p><em>The Gallery Wrap is an elegant way to present your fine art reproductions with Canvas prints.</em> A <em>Gallery Wrap</em> is a method of stretching an artist’s canvas print so that the print wraps around the sides of a 1 1⁄2” deep frame called a stretcher bar. The gallery wraps are then created by securing the canvas prints to the back of wooden frames.</p>
+<p>The Gallery Wraps can be framed without glass with floater.</p>${im('site/uploads/frame2.jpg','Canvas Wrap')}</details>
+</div>
+<aside class="contact"><p><strong>Mike David Photography</strong><br>9850 Wolff Ct.<br>Westminster, CO. 80031<br>TEL: <a href="tel:+13036180646">303-618-0646</a><br>EMAIL: <a href="mailto:mdavidone@comcast.net">mdavidone@comcast.net</a></p><p style="margin:0">Mike David will be happy to place your order by email or phone, as well as answer any questions you may have.</p></aside>
+</div></div>`;
+
+V['spirit-of-adventure-show']=()=>crumbs(['spirit-of-adventure-show','Spirit of Adventure Show'])+`<div class="wrap page">
+<p>${im('site/uploads/New-SoA-Poster-20-Seasons.jpeg','Mike David\'s Spirit of Adventure Show',false)}</p>
+<h3>Mike David’s Spirit of Adventure</h3>
+<p>It was December 2000, the end of another good fiscal year. Businessman, photographer and world traveler Mike David sat back in his chair. His mind wandered from financial spread sheets to stone towers brushed with green, mist skirting their edges — Machu Picchu.</p>
+<p>His memories took hold now, the slow tap of his fingers transforming into the deep beat of tribal drums. The music moved in time with the flames of a bonfire, seductive notes drifting upward into a star-filled African sky. Then the stories, so many to remember, bits of images and sound, all swirling into an unforgettable experience.</p>
+<p>And then a different vision surfaced — an auditorium full of people, viewing the images, listening to the music and hearing the stories, a unique multi-sensory way to share his travels. Spirit of Adventure was born.</p>
+<p>Storytelling for the 21st century, Spirit of Adventure is a wondrous journey that spans the globe. Your seat melts away and walls disappear as you’re transported on a spellbinding sojourn through far away countries around the world.</p>
+<p>You will think you are there. High-definition animated images surround you 130 degrees on three screens, the verdant greens of jungle and cerulean blues of ocean beyond vivid, displayed in utter detail with the latest HD technology. At the same time, music permeates throughout, played expertly by live world musicians who are masters of their craft. Guzheng and drums and ouds and guitars combine with ethereal vocals. The sounds infuse the images with added depth and warmth, bringing the cultures of the lands you’re “stepping into” alive. Through it all, stories of adventure gently tug at your imagination, pulling you playfully along.</p></div>`;
+
+V.book=()=>crumbs(['book','Book'])+`<div class="wrap page"><h1>Book</h1>
+<p>After much anticipation, Mike David’s book, Spirit Of Adventure, has arrived. (Co-authored by Kevin Williams)</p>
+<p>Peer through the lens of one of the country’s foremost international photographers as he transports you to some of the most beautiful and intriguing regions in the world. Embark on a journey to the remote villages of the Himalaya, the crystal blue waters of the tropics and the wind-blown peaks of the Patagonia Steppe.</p>
+<p>Feel the rumble as bands of elephants charge the shores of the Chobe River. Follow in the footsteps of ancient poets and artists who sought inspiration in the misty crags of Yellow Mountain. Draw in the intoxicating aromas from sidewalk cafes as you stroll down the streets of Europe.</p>
+<p>Then go beyond the photographs. Share in the stories that made capturing these images possible. Through his travel narratives, Mike David offers up the distinct point of view of the photographer and exposes you to the incredible cultures that inhabit these lands.<br>Spirit of Adventure is your passport to the world. But there are no bags to pack, no hotels to book and no planes to catch.</p>
+<p>Accept this invitation to immerse yourself in this extraordinary experience. Rarely does an opportunity to view the world through such a unique perspective come along. Join Mike and his wife and travel companion Connie as they make their adventures across the hemispheres yours. But the photographs only reveal a part of the world’s great places. The remainder may be found within your own spirit of adventure.</p>
+<p><strong>General Information:</strong></p>
+<ol><li>216 pages</li><li>Dimensions: 10” x 13.5”</li><li>Genuine Cloth Binding</li><li>Includes over 200 Images from around the world</li></ol>
+<p><strong>Ordering Information:</strong><br>Price: $49.95 plus $4 tax for Colorado residence<br>Shipping: Include $6.95 within the continental U.S.<br>Please allow 10 days for arrival.<br><strong>Special Limited Time Price – $39.95</strong></p>
+<p><strong>Payment Options:</strong><br><strong>Credit Card:</strong><br>You may go to the section on this website <a href="#purchase">purchase</a> and e-mail your credit card number, expiration and security code or call and leave a message at 303-618-0646.</p>
+<p><strong>Mail Check or Money Order:</strong><br>Mike David Photography<br>9850 Wolff Ct<br>Westminster, CO 80031</p>
+<div class="fr" style="max-width:520px">${im('site/uploads/Jacket-front.jpg','Jacket-front')}</div>
+<div class="pics fr">${im('site/uploads/China.jpg','China')}${im('site/uploads/Italy.jpg','Italy')}</div></div>`;
+
+/* router */
+const links=[...document.querySelectorAll('#nav a')];
+const nav=$('#nav'),mb=$('#menuBtn');
+const closeNav=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+const TITLES={about:'About',gallery:'Gallery',classes:'Classes','media-room':'Media Room',purchase:'Purchase','spirit-of-adventure-show':'Spirit of Adventure Show',book:'Book'};
+function route(){
+ let k=(location.hash||'#home').slice(1);if(!V[k])k='home';
+ app.innerHTML=V[k]();
+ links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k));
+ const t=TITLES[k]||REG.find(r=>r[0]===k)?.[1];
+ document.title=t?t+' « Mike David Photography':'Mike David Photography';
+ closeNav();window.scrollTo(0,0);
+ if(k==='home')hero();if(k==='purchase')form();
+}
+addEventListener('hashchange',route);
+
+function hero(){
+ const s=$('#slides'),dots=[...document.querySelectorAll('#dots button')];let timer;
+ const cur=()=>Math.round(s.scrollLeft/s.clientWidth);
+ const go=i=>s.scrollTo({left:((i+FEAT.length)%FEAT.length)*s.clientWidth,behavior:'smooth'});
+ const stop=()=>clearInterval(timer);
+ dots.forEach((d,i)=>d.onclick=()=>{go(i);stop()});
+ s.addEventListener('scroll',()=>{const c=cur();dots.forEach((d,i)=>d.toggleAttribute('aria-current',i===c))},{passive:true});
+ s.addEventListener('pointerdown',stop,{passive:true});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(!document.body.contains(s))return stop();go(cur()+1)},7000);
+}
+
+app.addEventListener('click',e=>{const t=e.target.closest('.th');if(t)openLB(+t.dataset.i)});
+const lb=$('#lb');let idx=0,last=null;
+function show(i){idx=(i+LIST.length)%LIST.length;const p=LIST[idx];$('#lbImg').src=IMG(p.f);$('#lbImg').alt=p.t;$('#lbTitle').textContent=p.t;
+ $('#lbMeta').textContent=[p.l,p.n&&('Print # '+p.n),p.s].filter(Boolean).join(' · ');$('#lbCount').textContent=`Image ${idx+1} of ${LIST.length}`}
+function openLB(i){last=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow='';last?.focus()}
+$('#lbClose').onclick=closeLB;$('#lbPrev').onclick=()=>show(idx-1);$('#lbNext').onclick=()=>show(idx+1);
+lb.addEventListener('click',e=>{if(e.target.id==='lbStage')closeLB()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+let tx=null;const st=$('#lbStage');
+st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(idx+(d<0?1:-1));tx=null});
+
+/* Order form. GitHub Pages can't receive form posts, so messages go through a free form service.
+   Web3Forms (recommended): go to web3forms.com, enter mdavidone@comcast.net, and paste the access key it emails into WEB3FORMS_KEY.
+   Or Formspree: make a form at formspree.io and paste its address (https://formspree.io/f/...) into FORMSPREE_URL.
+   With neither filled in, "Submit" opens the visitor's email app with the message addressed to Mike. */
+const WEB3FORMS_KEY='';
+const FORMSPREE_URL='';
+const MIKE='mdavidone@comcast.net';
+function form(){const f=$('#orderForm'),msg=$('#formMsg'),btn=f.querySelector('button');f.addEventListener('submit',e=>{e.preventDefault();
+ if(f.checking.value)return;
+ const name=f.contactName.value.trim(),email=f.email.value.trim(),body=f.comments.value.trim();
+ const fail=()=>{msg.textContent='Sorry, the message could not be sent. Please call 303-618-0646 or email '+MIKE+'.';btn.disabled=false};
+ const done=()=>{f.reset();msg.textContent='Thank you! Your message has been sent.';btn.disabled=false};
+ if(WEB3FORMS_KEY||FORMSPREE_URL){
+  btn.disabled=true;msg.textContent='Sending…';
+  const data=new FormData();data.append('name',name);data.append('email',email);data.append('message',body);
+  let url=FORMSPREE_URL;
+  if(WEB3FORMS_KEY){url='https://api.web3forms.com/submit';data.append('access_key',WEB3FORMS_KEY);data.append('subject','Website inquiry from '+name);data.append('from_name','MikeDavidPhotos.com');}
+  else data.append('_subject','Website inquiry from '+name);
+  fetch(url,{method:'POST',headers:{Accept:'application/json'},body:data}).then(r=>r.json().then(j=>{if(!r.ok||j.success===false)throw 0;done()})).catch(fail);return}
+ location.href='mailto:'+MIKE+'?subject='+encodeURIComponent('Website inquiry from '+name)+'&body='+encodeURIComponent(body+'\n\n'+name+'\n'+email);
+ msg.textContent='Your email app should open with this message to Mike. If it doesn\u2019t, email '+MIKE+' or call 303-618-0646.'})}
+
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(app,{childList:true,subtree:true});
+route();
+}
+</script>
+</body>
+</html>

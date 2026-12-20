@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mike David Photography</title>
+<script>
+// Sends old WordPress addresses (e.g. /gallery/europe, /purchase) to the matching page of the new site.
+(function(){
+  var p=location.pathname.toLowerCase().replace(/\/+$/,'').split('/').filter(Boolean);
+  var known=['about','gallery','classes','media-room','purchase','book','spirit-of-adventure-show','asia','europe','north-america','south-america','tropics','africa'];
+  var last=p[p.length-1]||'';
+  var root=/github\.io$/.test(location.hostname)&&p.length&&known.indexOf(p[0])<0?'/'+p[0]+'/':'/';
+  location.replace(root+(known.indexOf(last)>=0?'#'+last:''));
+})();
+</script></head><body></body></html>
